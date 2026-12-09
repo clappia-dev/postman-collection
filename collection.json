@@ -20835,6 +20835,220 @@
           ]
         },
         {
+          "name": "Deactivate Workplace User",
+          "item": [
+            {
+              "name": "Deactivate Workplace User - with email",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\",\n  \"emailAddress\": \"EXISTING_USER_EMAIL_ADDRESS\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "workplace",
+                    "deactivateWorkplaceUser"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Deactivate Workplace User - with email",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\",\n  \"emailAddress\": \"user@clappia.com\"\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "workplace",
+                        "deactivateWorkplaceUser"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "Text",
+                  "header": [],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{}"
+                },
+                {
+                  "name": "Email Address not found",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\",\n  \"emailAddress\": \"user@clappia.com\"\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "workplace",
+                        "deactivateWorkplaceUser"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "Text",
+                  "header": [],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"No user exists with requested email address\"\n}"
+                },
+                {
+                  "name": "Missing emailAddress and phoneNumber",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\"\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "workplace",
+                        "deactivateWorkplaceUser"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "Text",
+                  "header": [],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Parameter 'emailAddress' or 'phoneNumber' must be present in the input.\"\n}"
+                },
+                {
+                  "name": "Both emailAddress and phoneNumber provided",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\",\n  \"emailAddress\": \"user@clappia.com\",\n  \"phoneNumber\": \"+91 9123366780\"\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "workplace",
+                        "deactivateWorkplaceUser"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "Text",
+                  "header": [],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Either parameter 'emailAddress' or 'phoneNumber' must be present in the input, not both.\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Deactivate Workplace User - with phone",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\",\n  \"phoneNumber\": \"EXISTING_USER_PHONE_NUMBER\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "workplace",
+                    "deactivateWorkplaceUser"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Deactivate Workplace User - with phone",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\",\n  \"phoneNumber\": \"+91 9123366780\"\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "workplace",
+                        "deactivateWorkplaceUser"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "Text",
+                  "header": [],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{}"
+                },
+                {
+                  "name": "Phone Number not found",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"workplaceId\": \"{{workplaceId}}\",\n  \"phoneNumber\": \"+91 9123366780\"\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/workplace/deactivateWorkplaceUser",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "workplace",
+                        "deactivateWorkplaceUser"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "Text",
+                  "header": [],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"No user exists with requested phone number\"\n}"
+                }
+              ]
+            }
+          ],
+          "description": "Deactivate a workplace user by email address or phone number. The user remains in the workplace with status DEACTIVATED and no longer counts toward the workplace user limit."
+        },
+        {
           "name": "Add User to App",
           "item": [
             {
